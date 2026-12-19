@@ -1,5 +1,10 @@
 # Roadmap
 
+## PointView-Markenbilder
+
+- [ ] PointView-Logo und Favicon unverändert in eigenen öffentlichen Markenbild-Bereich übernehmen, Bildadressen aktualisieren und künftige Logo-/Favicon-Uploads korrigieren. Wartet auf Workspace-Freigabe: Storage API verweigert öffentliche Bereiche mit `public_buckets_blocked`; keine privaten Dateien freigeben.
+- [ ] Danach Bildauslieferung, PointView-Vorschauen und Browser-Symbol prüfen. Anzeigewege für Branding-Logos/Favicons verwenden die gespeicherten Bildadressen; das Problem liegt beim öffentlichen Zugriff auf den privaten Dateibereich.
+
 - [x] Weiterleitung bei mehreren Rollen korrigiert; 13 Tests und Browserprüfung mit nachgestellten Antworten erfolgreich
 
 - [x] TAN-Weiterleitung ausschließlich für Idents mit Status „Daten gesendet“ zulassen
