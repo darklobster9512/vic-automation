@@ -18,5 +18,5 @@
 - [x] Veraltete globale Interview-Uhrzeitsperre entfernt; Bewerbungsregel und öffentliche Slotprüfung erhalten
 - [x] 14 SMS-Vorlagen aus der geprüften Sicherung wiederhergestellt; bestehende IDs erhalten
 - [x] SMS-Import nach Ereignistyp für Ergänzen/Überschreiben korrigiert; Bericht zählt Aktualisierungen und übersprungene Einträge
-- [ ] Gesprächsdaten gezielt nachimportieren und vergleichen — wartet auf die tatsächlich verwendete ZIP; geprüfte ältere Sicherung hat 74 fehlende Bewerbungszuordnungen (64 PointView, 10 weiteres Branding)
+- [ ] Gesprächsdaten aus backup-2026-12-18-05-00-02.zip nachimportieren (Nutzer: /admin/backups → „Ergänzen“) und danach Anzahl/Zuordnungen prüfen; Datei liegt mir nicht vor
 - [x] 19 Tests bestanden; Backup-Berichte für Ergänzen/Überschreiben und Fehlerfall im Browser mit nachgestellten Antworten geprüft
