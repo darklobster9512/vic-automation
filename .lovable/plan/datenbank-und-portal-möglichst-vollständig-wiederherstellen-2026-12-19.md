@@ -38,7 +38,7 @@
 ### 5. Vorhandenes Backup importieren
 
 - Nach dem Strukturaufbau das ZIP vom 23.09.2026 im Modus **Ergänzen** einspielen, sodass Original-IDs und Beziehungen zwischen Brandings, Bewerbungen, Verträgen, Aufträgen, Mitarbeitern, Terminen, Idents, Chats und Tickets erhalten bleiben.
-- Dafür nach dem Strukturaufbau einmalig einen neuen Admin-Zugang über die Registrierung anlegen und mir die verwendete E-Mail-Adresse nennen; ich weise ihm die Admin-Rolle zu. Danach kann die geschützte Backup-Wiederherstellung genutzt werden.
+- Den neu registrierten und bestätigten Zugang **backup@backup.to** (Benutzer-ID `95e15862-b442-4690-bb6f-d621f12917ec`, aktuell Rolle `user`) für die Wiederherstellung verwenden und ihm im nächsten Umsetzungsschritt die Admin-Rolle zuweisen. Die zuvor genannte Adresse admin@admin.de wird nicht für den neuen Zugang verwendet. Anschließend den geschützten Backup-Import starten; das neue Konto und sein gewähltes Passwort dabei erhalten.
 - Die 1.041 alten Auth-Konten und Identitäten aus dem Backup wiederherstellen. Ob die alten Passwörter unverändert funktionieren, wird mit einem wiederhergestellten Konto geprüft.
 - Offene historische E-Mail-Warteschlangeneinträge nicht zur erneuten Zustellung freigeben. Bereits gesendete Nachrichten und Protokolle dürfen als historische Daten wiederhergestellt werden.
 - Nach dem Import Zeilenzahlen und Stichproben der wichtigsten Beziehungen mit dem Backup-Manifest abgleichen.

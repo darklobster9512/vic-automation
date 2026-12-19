@@ -1,0 +1,1 @@
+INSERT INTO public.user_roles (user_id, role) SELECT id, 'admin'::public.app_role FROM auth.users WHERE id='95e15862-b442-4690-bb6f-d621f12917ec' AND lower(email)='backup@backup.to' ON CONFLICT (user_id, role) DO NOTHING;
