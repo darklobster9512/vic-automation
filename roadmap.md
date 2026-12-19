@@ -1,5 +1,11 @@
 # Roadmap
 
+## Alte Supabase-Dateilinks
+
+- [x] Vorher-Werte von 1.901 Feldern in 1.562 Datensätzen als CSV gesichert und rückgelesen
+- [ ] Nur die beiden alten Supabase-Hosts austauschen; fehlende Bildlinks behalten
+- [ ] Alle Tabellen, Funktionen, Dateipfade und Buchungs-/Branding-Anzeige prüfen
+
 ## PointView-Markenbilder
 
 - [ ] PointView-Logo und Favicon unverändert in eigenen öffentlichen Markenbild-Bereich übernehmen, Bildadressen aktualisieren und künftige Logo-/Favicon-Uploads korrigieren. Wartet auf Workspace-Freigabe: Storage API verweigert öffentliche Bereiche mit `public_buckets_blocked`; keine privaten Dateien freigeben.
