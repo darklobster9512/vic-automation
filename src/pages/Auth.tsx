@@ -21,7 +21,7 @@ import { hexToHSL } from "@/lib/hexToHSL";
 const Auth = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { role } = useUserRole();
+  const { role, loading: roleLoading, error: roleError, retry: retryRole } = useUserRole();
 
   const [mode, setMode] = useState<"login" | "register">("login");
   const [loading, setLoading] = useState(false);
@@ -105,10 +105,10 @@ const Auth = () => {
   }, []);
 
   useEffect(() => {
-    if (user && role) {
+    if (user && role && !roleLoading) {
       navigate(role === "admin" || role === "kunde" || role === "caller" ? "/admin" : "/mitarbeiter", { replace: true });
     }
-  }, [user, role, navigate]);
+  }, [user, role, roleLoading, navigate]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -335,6 +335,14 @@ const Auth = () => {
                 </div>
 
                 <form onSubmit={handleLogin} className="mt-10 space-y-5">
+                  {user && roleError && (
+                    <div role="alert" className="space-y-2 text-sm text-destructive">
+                      <p>{roleError}</p>
+                      <Button type="button" variant="outline" onClick={retryRole}>
+                        Zugriffsrechte erneut laden
+                      </Button>
+                    </div>
+                  )}
                   <div className="space-y-1.5">
                     <Label className="text-xs font-bold text-foreground/80 uppercase tracking-wide">E-Mail-Adresse</Label>
                     <div className="relative group">

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Weiterleitung bei mehreren Rollen korrigiert; 13 Tests und Browserprüfung mit nachgestellten Antworten erfolgreich
+
 - [x] TAN-Weiterleitung ausschließlich für Idents mit Status „Daten gesendet“ zulassen
 - [x] Doppelversand durch parallele SMS-Prüfungen atomar verhindern
 
