@@ -3,13 +3,13 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 
-const SUPABASE_URL = "https://dgkailowvrbugapykyan.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRna2FpbG93dnJidWdhcHlreWFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1NjIzNjEsImV4cCI6MjEwNjEzODM2MX0.EexSOA7wqJiYVhd8aHXEc3i215nMAwMFgd_hvT7K0n4";
+const SUPABASE_URL = "https://gyybulqjpzkpgqzlntrj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vhljwq6oxais-aDcPtdcpQ_WI_5DZgl";
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
-export const supabase = createClient<any>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,
