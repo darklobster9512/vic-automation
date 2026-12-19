@@ -2645,6 +2645,10 @@ export type Database = {
           slot_index: number
         }[]
       }
+      restore_sms_templates: {
+        Args: { _overwrite?: boolean; _rows: Json }
+        Returns: Json
+      }
       submit_employment_contract:
         | {
             Args: {
