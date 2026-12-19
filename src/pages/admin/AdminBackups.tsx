@@ -11,7 +11,7 @@ import { toast } from "@/hooks/use-toast";
 import { Download, Upload, DatabaseBackup, Loader2 } from "lucide-react";
 
 type Manifest = { version: number; created_at: string; tables: { key: string; count: number }[] };
-type Report = { key: string; received: number; inserted: number; error?: string };
+type Report = { key: string; received: number; inserted: number; updated: number; skipped: number; error?: string };
 
 async function call(body: Record<string, unknown>) {
   const { data, error } = await supabase.functions.invoke("admin-backup", { body });
@@ -91,7 +91,7 @@ export default function AdminBackups() {
   const runImport = async () => {
     if (!zip || !manifest) return;
     if (!confirm(mode === "overwrite"
-      ? "Bestehende Einträge mit gleicher ID werden überschrieben. Fortfahren?"
+      ? "Bestehende Einträge mit gleicher ID werden überschrieben; SMS-Vorlagen werden nach Ereignistyp ersetzt. Fortfahren?"
       : "Fehlende Einträge werden aus dem Backup ergänzt. Fortfahren?")) return;
     setBusy(true); setProgress(0);
     const rep: Report[] = [];
@@ -99,7 +99,7 @@ export default function AdminBackups() {
     let done = 0;
     for (const t of manifest.tables) {
       const f = zip.file(fileName(t.key));
-      const r: Report = { key: t.key, received: 0, inserted: 0 };
+      const r: Report = { key: t.key, received: 0, inserted: 0, updated: 0, skipped: 0 };
       try {
         if (!f) throw new Error("Datei fehlt im Backup");
         const rows: unknown[] = JSON.parse(await f.async("string"));
@@ -108,6 +108,8 @@ export default function AdminBackups() {
           setStatus(`Stelle ${t.key} wieder her (${Math.min(i + 500, rows.length)}/${rows.length})`);
           const res = await call({ action: "import", table: t.key, rows: rows.slice(i, i + 500), mode });
           r.inserted += res.inserted ?? 0;
+          r.updated += res.updated ?? 0;
+          r.skipped += res.skipped ?? Math.min(500, rows.length - i) - (res.inserted ?? 0) - (res.updated ?? 0);
           done += Math.min(500, rows.length - i);
           setProgress(Math.round((done / total) * 100));
         }
@@ -115,7 +117,7 @@ export default function AdminBackups() {
       rep.push(r);
       setReport([...rep]);
     }
-    setStatus("Wiederherstellung abgeschlossen.");
+    setStatus(rep.some((r) => r.error) ? "Wiederherstellung teilweise fehlgeschlagen – bitte den Bericht prüfen." : "Wiederherstellung abgeschlossen.");
     setProgress(100);
     setBusy(false);
   };
@@ -161,7 +163,7 @@ export default function AdminBackups() {
               </div>
               <RadioGroup value={mode} onValueChange={(v) => setMode(v as any)} className="space-y-1">
                 <div className="flex items-center gap-2"><RadioGroupItem value="merge" id="m1" /><Label htmlFor="m1">Ergänzen – nur fehlende Einträge einfügen</Label></div>
-                <div className="flex items-center gap-2"><RadioGroupItem value="overwrite" id="m2" /><Label htmlFor="m2">Überschreiben – Einträge mit gleicher ID ersetzen</Label></div>
+                <div className="flex items-center gap-2"><RadioGroupItem value="overwrite" id="m2" /><Label htmlFor="m2">Überschreiben – gleiche IDs ersetzen, SMS-Vorlagen nach Ereignistyp</Label></div>
               </RadioGroup>
               <Button onClick={runImport} disabled={busy} variant="secondary"><Upload className="h-4 w-4 mr-2" />Wiederherstellen</Button>
             </>
@@ -172,7 +174,7 @@ export default function AdminBackups() {
                 <div key={r.key} className="flex justify-between px-3 py-1.5">
                   <span className="font-mono">{r.key}</span>
                   {r.error ? <span className="text-destructive">{r.error}</span>
-                    : <span className="text-muted-foreground">{r.inserted} eingefügt / {r.received - r.inserted} übersprungen</span>}
+                    : <span className="text-muted-foreground">{r.inserted} eingefügt / {r.updated} aktualisiert / {r.skipped} übersprungen</span>}
                 </div>
               ))}
             </div>

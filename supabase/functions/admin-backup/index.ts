@@ -1,11 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import postgres from "npm:postgres@3.4.4";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { z } from "npm:zod@3.25.76";
+import { planSmsRestore } from "./smsRestore.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -76,7 +73,7 @@ async function loadTables(sql: postgres.Sql): Promise<TableInfo[]> {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "Nicht autorisiert" }, 401);
@@ -94,6 +91,12 @@ Deno.serve(async (req) => {
 
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "Ungültige Anfrage" }, 400); }
+  const parsed = z.object({
+    action: z.enum(["list", "export", "import"]),
+    mode: z.enum(["merge", "overwrite"]).optional(),
+  }).passthrough().safeParse(body);
+  if (!parsed.success) return json({ error: "Ungültige Anfrage", details: parsed.error.flatten() }, 400);
+  body = parsed.data;
   const action = body?.action;
 
   const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 });
@@ -130,6 +133,22 @@ Deno.serve(async (req) => {
       if (!Array.isArray(rows)) return json({ error: "rows fehlt" }, 400);
       if (rows.length === 0) return json({ inserted: 0 });
       const overwrite = body.mode === "overwrite";
+      if (t.key === "public.sms_templates") {
+        const validated = z.array(z.object({
+          id: z.string().uuid(), event_type: z.string().min(1),
+          label: z.string(), message: z.string(), updated_at: z.string().optional(),
+        }).passthrough()).max(500).safeParse(rows);
+        if (!validated.success) return json({ error: "Ungültige SMS-Vorlagen", details: validated.error.flatten() }, 400);
+        const { data: existing, error: readError } = await admin.from("sms_templates")
+          .select("id,event_type").in("event_type", validated.data.map((row) => row.event_type));
+        if (readError) throw readError;
+        const planned = planSmsRestore(validated.data, existing ?? [], overwrite);
+        const { data: restored, error: restoreError } = await admin.rpc("restore_sms_templates", {
+          _rows: planned.rows, _overwrite: overwrite,
+        });
+        if (restoreError) throw restoreError;
+        return json({ ...restored, received: rows.length, skipped: (restored?.skipped ?? 0) + planned.skipped });
+      }
       // only columns that exist now AND appear in backup
       const present = new Set<string>();
       rows.slice(0, 50).forEach((r: any) => Object.keys(r ?? {}).forEach((k) => present.add(k)));
@@ -145,7 +164,8 @@ Deno.serve(async (req) => {
           : "ON CONFLICT DO NOTHING";
       }
       const result = await sql.begin(async (tx) => {
-        try { await tx.unsafe("SET LOCAL session_replication_role = replica"); } catch (_) { /* ignore */ }
+        // Abort rather than risk firing notification/onboarding triggers during a restore.
+        await tx.unsafe("SET LOCAL session_replication_role = replica");
         const r = await tx.unsafe(
           `INSERT INTO ${target} (${colList}) SELECT ${colList} FROM json_populate_recordset(NULL::${target}, $1::text::json) ${conflict}`,
           [JSON.stringify(rows)],
