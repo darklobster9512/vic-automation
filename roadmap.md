@@ -3,8 +3,10 @@
 ## Alte Supabase-Dateilinks
 
 - [x] Vorher-Werte von 1.901 Feldern in 1.562 Datensätzen als CSV gesichert und rückgelesen
-- [ ] Nur die beiden alten Supabase-Hosts austauschen; fehlende Bildlinks behalten
-- [ ] Alle Tabellen, Funktionen, Dateipfade und Buchungs-/Branding-Anzeige prüfen
+- [x] Nur die beiden alten Supabase-Hosts in 1.901 Feldern / 1.562 Datensätzen ausgetauscht; fehlende Bildlinks behalten
+- [x] Alle 48 Tabellen ohne alte Hosts; Funktionen und aktiver Code geprüft; jeder geänderte Wert exakt gegen die Sicherung abgeglichen
+- [x] Fehlende Dateien je Bereich gezählt (1.901 Verweise ohne Datei); PointView-Buchungsseite mit live geladenen Brandingdaten und umgeleiteter Domain-Abfrage im Browser geprüft, Logo sichtbar
+- [ ] Geschützte Brandingseite mit echter Admin-Sitzung prüfen; wartet auf verfügbaren Login, öffentliche Buchungsseite geprüft
 
 ## PointView-Markenbilder
 
