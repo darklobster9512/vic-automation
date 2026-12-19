@@ -12,7 +12,7 @@
 ## Umsetzung
 1. Vorher-Stand sichern: Alle betroffenen Felder (ID, Spalte, alter Wert) als CSV in deinen Dateien ablegen, damit der Austausch umkehrbar ist.
 2. In genau diesen Feldern nur den Adressteil `https://<alt>.supabase.co` durch `https://gyybulqjpzkpgqzlntrj.supabase.co` ersetzen. Dateipfad, Dateiname und Zusätze bleiben gleich. Betroffen sind beide alten Adressen (`dgkailowvrbugapykyan`, `laozvnaupdecerpvwzmh`).
-3. Fehlende Bilder bei den Brandings entsprechend deiner Antwort behandeln (Link behalten oder leeren, damit statt eines kaputten Bildes die normale Ersatzanzeige erscheint). Dokumente von Mitarbeitern werden nie geleert.
+3. Alle Links behalten, auch bei fehlenden Branding-Bildern. Nur die alte Datenbankadresse ersetzen; kein Bildfeld leeren und keine Ersatzbilder erstellen. Fehlende Bilder bleiben bis zur Wiederherstellung der Datei unter demselben Pfad nicht sichtbar. Ein erneuter Upload unter einem anderen Dateinamen erfordert zusätzlich die Zuordnung der neuen Bildadresse. Dokumente von Mitarbeitern werden ebenfalls nie geleert.
 4. Kontrolle: erneute Suche über alle Tabellen und Datenbankfunktionen ergibt 0 alte Adressen; Zählung der fehlenden Dateien je Bereich; Terminbuchungsseite und Brandingseite im Browser ansehen.
 
 Keine E-Mails, SMS oder Telegram-Nachrichten, keine neuen Kurzlinks, keine Code-Änderungen nötig.
