@@ -38,6 +38,7 @@ export type Database = {
       }
       applications: {
         Row: {
+          accepted_at: string | null
           branding_id: string | null
           city: string | null
           created_at: string
@@ -60,6 +61,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          accepted_at?: string | null
           branding_id?: string | null
           city?: string | null
           created_at?: string
@@ -81,6 +83,7 @@ export type Database = {
           zip_code?: string | null
         }
         Update: {
+          accepted_at?: string | null
           branding_id?: string | null
           city?: string | null
           created_at?: string
@@ -200,6 +203,7 @@ export type Database = {
           lunch_break_enabled: boolean
           lunch_break_end: string | null
           lunch_break_start: string | null
+          min_lead_time_hours: number
           schedule_type: string
           slot_index: number
           slot_interval_minutes: number
@@ -221,6 +225,7 @@ export type Database = {
           lunch_break_enabled?: boolean
           lunch_break_end?: string | null
           lunch_break_start?: string | null
+          min_lead_time_hours?: number
           schedule_type?: string
           slot_index?: number
           slot_interval_minutes?: number
@@ -241,6 +246,7 @@ export type Database = {
           lunch_break_enabled?: boolean
           lunch_break_end?: string | null
           lunch_break_start?: string | null
+          min_lead_time_hours?: number
           schedule_type?: string
           slot_index?: number
           slot_interval_minutes?: number
@@ -260,25 +266,41 @@ export type Database = {
       }
       brandings: {
         Row: {
+          additional_domains: string[]
           auto_distribution_enabled: boolean
+          blacklist_block_public_booking: boolean
           brand_color: string | null
           chat_avatar_url: string | null
           chat_display_name: string | null
           chat_online: boolean
+          chat_online_from: string
+          chat_online_until: string
           city: string | null
           company_name: string
           created_at: string
           created_by: string | null
+          custom_email_link: string | null
+          custom_email_link_enabled: boolean
           domain: string | null
+          elitegateway_api_key: string | null
           email: string | null
+          email_logo_enabled: boolean
+          email_logo_url: string | null
           estimated_salary_minijob: number | null
           estimated_salary_teilzeit: number | null
           estimated_salary_vollzeit: number | null
           favicon_url: string | null
+          hourly_rate_enabled: boolean
+          hourly_rate_minijob: number | null
+          hourly_rate_teilzeit: number | null
+          hourly_rate_vollzeit: number | null
           id: string
           karriere_iframe_url: string | null
           logo_url: string | null
+          main_job_title: string | null
           managing_director: string | null
+          meta_pixel_enabled: boolean
+          meta_pixel_id: string | null
           payment_model: string
           phone: string | null
           project_manager_image_url: string | null
@@ -294,38 +316,59 @@ export type Database = {
           salary_minijob: number | null
           salary_teilzeit: number | null
           salary_vollzeit: number | null
+          seven_api_key: string | null
           signature_font: string | null
           signature_image_url: string | null
           signer_name: string | null
           signer_title: string | null
+          sms_ident_disabled: boolean
           sms_sender_name: string | null
+          smsbot_api_key: string | null
+          smsbot_rental_id: string | null
           spoof_credits: number | null
           street: string | null
+          subdomain_prefix: string
           trade_register: string | null
           vat_id: string | null
           zip_code: string | null
         }
         ComputedFields: never
         Insert: {
+          additional_domains?: string[]
           auto_distribution_enabled?: boolean
+          blacklist_block_public_booking?: boolean
           brand_color?: string | null
           chat_avatar_url?: string | null
           chat_display_name?: string | null
           chat_online?: boolean
+          chat_online_from?: string
+          chat_online_until?: string
           city?: string | null
           company_name: string
           created_at?: string
           created_by?: string | null
+          custom_email_link?: string | null
+          custom_email_link_enabled?: boolean
           domain?: string | null
+          elitegateway_api_key?: string | null
           email?: string | null
+          email_logo_enabled?: boolean
+          email_logo_url?: string | null
           estimated_salary_minijob?: number | null
           estimated_salary_teilzeit?: number | null
           estimated_salary_vollzeit?: number | null
           favicon_url?: string | null
+          hourly_rate_enabled?: boolean
+          hourly_rate_minijob?: number | null
+          hourly_rate_teilzeit?: number | null
+          hourly_rate_vollzeit?: number | null
           id?: string
           karriere_iframe_url?: string | null
           logo_url?: string | null
+          main_job_title?: string | null
           managing_director?: string | null
+          meta_pixel_enabled?: boolean
+          meta_pixel_id?: string | null
           payment_model?: string
           phone?: string | null
           project_manager_image_url?: string | null
@@ -341,37 +384,58 @@ export type Database = {
           salary_minijob?: number | null
           salary_teilzeit?: number | null
           salary_vollzeit?: number | null
+          seven_api_key?: string | null
           signature_font?: string | null
           signature_image_url?: string | null
           signer_name?: string | null
           signer_title?: string | null
+          sms_ident_disabled?: boolean
           sms_sender_name?: string | null
+          smsbot_api_key?: string | null
+          smsbot_rental_id?: string | null
           spoof_credits?: number | null
           street?: string | null
+          subdomain_prefix?: string
           trade_register?: string | null
           vat_id?: string | null
           zip_code?: string | null
         }
         Update: {
+          additional_domains?: string[]
           auto_distribution_enabled?: boolean
+          blacklist_block_public_booking?: boolean
           brand_color?: string | null
           chat_avatar_url?: string | null
           chat_display_name?: string | null
           chat_online?: boolean
+          chat_online_from?: string
+          chat_online_until?: string
           city?: string | null
           company_name?: string
           created_at?: string
           created_by?: string | null
+          custom_email_link?: string | null
+          custom_email_link_enabled?: boolean
           domain?: string | null
+          elitegateway_api_key?: string | null
           email?: string | null
+          email_logo_enabled?: boolean
+          email_logo_url?: string | null
           estimated_salary_minijob?: number | null
           estimated_salary_teilzeit?: number | null
           estimated_salary_vollzeit?: number | null
           favicon_url?: string | null
+          hourly_rate_enabled?: boolean
+          hourly_rate_minijob?: number | null
+          hourly_rate_teilzeit?: number | null
+          hourly_rate_vollzeit?: number | null
           id?: string
           karriere_iframe_url?: string | null
           logo_url?: string | null
+          main_job_title?: string | null
           managing_director?: string | null
+          meta_pixel_enabled?: boolean
+          meta_pixel_id?: string | null
           payment_model?: string
           phone?: string | null
           project_manager_image_url?: string | null
@@ -387,13 +451,18 @@ export type Database = {
           salary_minijob?: number | null
           salary_teilzeit?: number | null
           salary_vollzeit?: number | null
+          seven_api_key?: string | null
           signature_font?: string | null
           signature_image_url?: string | null
           signer_name?: string | null
           signer_title?: string | null
+          sms_ident_disabled?: boolean
           sms_sender_name?: string | null
+          smsbot_api_key?: string | null
+          smsbot_rental_id?: string | null
           spoof_credits?: number | null
           street?: string | null
+          subdomain_prefix?: string
           trade_register?: string | null
           vat_id?: string | null
           zip_code?: string | null
@@ -849,6 +918,7 @@ export type Database = {
           birth_place: string | null
           branding_id: string | null
           chat_active_at: string | null
+          chat_telegram_muted: boolean
           city: string | null
           contract_dismissed: boolean
           contract_pdf_url: string | null
@@ -894,6 +964,7 @@ export type Database = {
           birth_place?: string | null
           branding_id?: string | null
           chat_active_at?: string | null
+          chat_telegram_muted?: boolean
           city?: string | null
           contract_dismissed?: boolean
           contract_pdf_url?: string | null
@@ -938,6 +1009,7 @@ export type Database = {
           birth_place?: string | null
           branding_id?: string | null
           chat_active_at?: string | null
+          chat_telegram_muted?: boolean
           city?: string | null
           contract_dismissed?: boolean
           contract_pdf_url?: string | null
@@ -1005,6 +1077,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          reminder_1h_sent: boolean
           reminder_sent: boolean
           status: string
         }
@@ -1017,6 +1090,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          reminder_1h_sent?: boolean
           reminder_sent?: boolean
           status?: string
         }
@@ -1028,6 +1102,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          reminder_1h_sent?: boolean
           reminder_sent?: boolean
           status?: string
         }
@@ -1220,6 +1295,8 @@ export type Database = {
           forwarded_sms: NonNullable<Json>
           id: string
           info_notes: string | null
+          last_tan: string | null
+          last_tan_at: string | null
           order_id: string | null
           phone_api_url: string | null
           status: string
@@ -1239,6 +1316,8 @@ export type Database = {
           forwarded_sms?: NonNullable<Json>
           id?: string
           info_notes?: string | null
+          last_tan?: string | null
+          last_tan_at?: string | null
           order_id?: string | null
           phone_api_url?: string | null
           status?: string
@@ -1257,6 +1336,8 @@ export type Database = {
           forwarded_sms?: NonNullable<Json>
           id?: string
           info_notes?: string | null
+          last_tan?: string | null
+          last_tan_at?: string | null
           order_id?: string | null
           phone_api_url?: string | null
           status?: string
@@ -1304,6 +1385,7 @@ export type Database = {
           id: string
           probetag_invite_count: number
           probetag_invite_timestamps: NonNullable<Json>
+          reminder_1h_sent: boolean
           reminder_count: number
           reminder_sent: boolean
           reminder_timestamps: NonNullable<Json>
@@ -1320,6 +1402,7 @@ export type Database = {
           id?: string
           probetag_invite_count?: number
           probetag_invite_timestamps?: NonNullable<Json>
+          reminder_1h_sent?: boolean
           reminder_count?: number
           reminder_sent?: boolean
           reminder_timestamps?: NonNullable<Json>
@@ -1335,6 +1418,7 @@ export type Database = {
           id?: string
           probetag_invite_count?: number
           probetag_invite_timestamps?: NonNullable<Json>
+          reminder_1h_sent?: boolean
           reminder_count?: number
           reminder_sent?: boolean
           reminder_timestamps?: NonNullable<Json>
@@ -1666,6 +1750,7 @@ export type Database = {
           estimated_hours: string | null
           id: string
           is_placeholder: boolean
+          is_starred: boolean
           is_starter_job: boolean
           is_videochat: boolean
           order_number: string | null
@@ -1689,6 +1774,7 @@ export type Database = {
           estimated_hours?: string | null
           id?: string
           is_placeholder?: boolean
+          is_starred?: boolean
           is_starter_job?: boolean
           is_videochat?: boolean
           order_number?: string | null
@@ -1711,6 +1797,7 @@ export type Database = {
           estimated_hours?: string | null
           id?: string
           is_placeholder?: boolean
+          is_starred?: boolean
           is_starter_job?: boolean
           is_videochat?: boolean
           order_number?: string | null
@@ -1736,26 +1823,35 @@ export type Database = {
       }
       phone_numbers: {
         Row: {
-          api_url: string
+          api_url: string | null
           branding_id: string | null
           created_at: string
           created_by: string | null
           id: string
+          label: string | null
+          provider: string
+          rental_id: string | null
         }
         ComputedFields: never
         Insert: {
-          api_url: string
+          api_url?: string | null
           branding_id?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
+          label?: string | null
+          provider?: string
+          rental_id?: string | null
         }
         Update: {
-          api_url?: string
+          api_url?: string | null
           branding_id?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
+          label?: string | null
+          provider?: string
+          rental_id?: string | null
         }
         Relationships: [
           {
@@ -2270,6 +2366,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          reminder_1h_sent: boolean
           reminder_count: number
           reminder_sent: boolean
           reminder_timestamps: NonNullable<Json>
@@ -2285,6 +2382,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          reminder_1h_sent?: boolean
           reminder_count?: number
           reminder_sent?: boolean
           reminder_timestamps?: NonNullable<Json>
@@ -2299,6 +2397,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          reminder_1h_sent?: boolean
           reminder_count?: number
           reminder_sent?: boolean
           reminder_timestamps?: NonNullable<Json>
